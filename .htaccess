@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /kurumsal-php/
+
+    ErrorDocument 404 /kurumsal-php/public/404.php
+    
+    # Directory listing'i kapat
+    Options -Indexes
+
+    # public/ klasörüne direkt erişimi engelle
+    RewriteRule ^public/.*\.php$ - [F,L]
+    
+    # Root / → /public/index.php
+    RewriteRule ^$ public/index.php [L]
+    RewriteRule ^index\.php/?$ public/index.php [L]
+    RewriteRule ^ana-sayfa/?$ public/index.php [L]
+    
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    RewriteRule ^hakkimizda/?$ public/about.php [L]
+    RewriteRule ^hizmet-listesi/?$ public/service-list.php [L]
+    RewriteRule ^hizmet/([0-9]+)/?$ public/service-details.php?id=$1 [L]
+    RewriteRule ^blog-listesi/?$ public/blog-list.php [L]
+    RewriteRule ^blog/([0-9]+)/?$ public/blog-details.php?id=$1 [L]
+    RewriteRule ^galeri/?$ public/gallery.php [L]
+    RewriteRule ^iletisim/?$ public/contact.php [L]
+    RewriteRule ^admin/?$ admin/index.php [L]
+</IfModule>
